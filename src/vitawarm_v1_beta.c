@@ -17,7 +17,7 @@
 #define VW_BLUE 0x0E6u
 #define VW_IDENTITY 0x200u
 #define VW_HOTKEY (SCE_CTRL_SELECT | SCE_CTRL_LTRIGGER | SCE_CTRL_RTRIGGER)
-#define VW_LOG "ux0:data/VitaWarm/s4-v0.4.0.txt"
+#define VW_LOG "ux0:data/VitaWarm/vitawarm_v1_beta.txt"
 
 static volatile int g_stop;
 static volatile int g_enabled;

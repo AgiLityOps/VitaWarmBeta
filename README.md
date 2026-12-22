@@ -113,7 +113,7 @@ The write helpers accept only the values `0x190`, `0x0E6` and `0x200`, and write
 
 ## Log file
 
-VitaWarm appends short text lines to `ux0:data/VitaWarm/s4-v0.4.0.txt`: `ON` / `OFF` on each toggle, `ERR <code>` when a mapping or write fails, and `REAPPLY ...` when it re-applies the tint after the registers were reset. If the folder `ux0:data/VitaWarm/` does not exist, logging is silently skipped and the plugin still works. This log is the plugin's only disk write.
+VitaWarm appends short text lines to `ux0:data/VitaWarm/vitawarm_v1_beta.txt`: `ON` / `OFF` on each toggle, `ERR <code>` when a mapping or write fails, and `REAPPLY ...` when it re-applies the tint after the registers were reset. If the folder `ux0:data/VitaWarm/` does not exist, logging is silently skipped and the plugin still works. This log is the plugin's only disk write.
 
 ## Installation
 
@@ -149,7 +149,7 @@ This produces `build/VitaWarm.skprx`.
 
 | File | Purpose |
 | --- | --- |
-| `src/iftu_tint_s4.c` | Kernel plugin source (Stage 4) |
+| `src/vitawarm_v1_beta.c` | Kernel plugin source (Stage 4) |
 | `iftu/exports.yml` | Module exports (module name `VitaWarm`) |
 | `CMakeLists.txt` | VitaSDK build |
 

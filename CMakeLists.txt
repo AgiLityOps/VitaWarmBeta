@@ -15,7 +15,7 @@ set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 
 # VitaWarm *KERNEL plugin (Stage 4). No VPK, no user module, no hooks.
-add_executable(VitaWarm src/iftu_tint_s4.c)
+add_executable(VitaWarm src/vitawarm_v1_beta.c)
 target_compile_options(VitaWarm PRIVATE
   -O1 -Wall -Wextra -ffreestanding -fno-builtin -fno-stack-protector
   -fno-unwind-tables -fno-asynchronous-unwind-tables
