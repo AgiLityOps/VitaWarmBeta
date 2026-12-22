@@ -3,8 +3,7 @@
 **VitaWarm** is a lightweight, hook-free **`*KERNEL`** taiHEN plugin for the PS Vita. It applies an f.lux-style warm color filter to the screen
 
 > [!WARNING]
-> **Hardware and firmware compatibility**
->
+> 
 > VitaWarm has **only been tested on a PS Vita 2000 (Slim, LCD) running firmware 3.65 HENkaku/Ensō**.
 >
 > I have not encountered any major issue the past few weeks testing it on my personal vita in multiple apps and menus **Use it at your own risk.**
