@@ -7,7 +7,6 @@
 > VitaWarm has **only been tested on a PS Vita 2000 (Slim, LCD) running firmware 3.65 HENkaku/Ensō**.
 >
 > I have not encountered any major issue the past few weeks testing it on my personal vita in multiple apps and menus
-
 > **Please use at your own risk with other firmwares or with OLED models**
 
 ---
