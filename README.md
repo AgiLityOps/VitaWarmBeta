@@ -156,3 +156,27 @@ This produces `build/VitaWarm.skprx`.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## How VitaWarm was built (reverse engineering the display)
+
+VitaWarm was built from scratch with a strict rule: **change only one variable per test build**, prove it safely in a normal test app first, and never ship guesswork to the kernel.
+
+### Prior art and why we chose the IFTU color matrix
+
+Before writing any code, we studied existing PS Vita display plugins and ruled out riskier or heavier paths:
+
+- **CPU framebuffer overlays** were too slow for real-time gameplay.
+- **User-mode GPU frame tinting** glitched under heavy GPU load.
+- **`sceLcdSetDisplayColorSpaceMode`** crashed the console.
+- **`devnoname120/vitabright`** adjusts the LCD backlight PWM table (`SceLcd` I2C brightness) and never touches the IFTU display controller, meaning it solves brightness rather than color temperature — and won't conflict with VitaWarm's register writes.
+- **`VitaBrightEX`** does touch the IFTU, and **`originalflava/vitaflux`** is another community project tackling warm tinting on Vita. Rather than forking an existing plugin or layering taiHEN hooks, we chose to build a minimal, hook-free plugin from the ground up so every register write could be verified directly on hardware.
+
+### Step-by-step hardware reverse engineering
+
+All probing and verification were done on a **PS Vita 2000 (Slim, LCD)** running **3.65 HENkaku/Ensō (spoofing 3.74)** across four incremental stages:
+
+1. **Stage 0 — Read-only IFTU probes (no writes):** Mapped the IFTU physical pages read-only first to observe what the system already does. This confirmed the hardware color-conversion matrix was already enabled (`+0x100 == 1`), configured to neutral identity (`0x200` on the three diagonals, `0x000` on all six off-diagonals) with full-range limits, and not overwritten by firmware during normal polling.
+2. **Stage 1 — Single-register write proof (`+0x158`):** Changed only one register (`+0x158`) from `0x200` to `0x1B3` (about 85% gain), verified it held across 0, +1, and +60 vblanks, and restored it cleanly to `0x200`. Seeing a warm orange tint on Plane A proved two things at once: the diagonal channel order is **Red (`+0x138`), Green (`+0x148`), Blue (`+0x158`)**, and **Plane A (`0xE5020000`)** carries the foreground app framebuffer.
+3. **Stage 2 — 30-second persistence and discovering Plane B:** Held Plane A `+0x158 = 0x1B3` for 30 seconds while switching through the PS/Home screen, Control Panel, brightness slider, and lock screen. It held with zero OS resets and zero crashes — and revealed that the Home screen, Control Panel, and lock screen stayed untinted when only Plane A was written. That proved **Plane A is the app/game layer** and **Plane B (`0xE5021000`) is the system UI layer**, so both planes must be written for a system-wide filter.
+4. **Stage 3 — Isolating every channel, then tuning about 2700 K:** Tested each diagonal gain (`+0x138` Red, `+0x148` Green, `+0x158` Blue) one at a time on both Plane A and Plane B for 30 seconds each with clean restores to `0x200`. Once every channel was proven on both planes, we combined Green (`0x190`, about 78%) and Blue (`0x0E6`, about 45%) while leaving Red untouched at `0x200` to produce a clean **about 2700 K** warm tint across both games and system UI.
+5. **Stage 4 — Standalone hook-free `*KERNEL` plugin:** Moved only the proven writes into `VitaWarm.skprx` with zero taiHEN hooks, a 100 ms `ksceCtrlPeekBufferPositive` polling thread for **Select + L + R**, vblank-synchronized writes, pre-write hardware state checks, and a 1-second reapply check if the system ever resets the registers.
