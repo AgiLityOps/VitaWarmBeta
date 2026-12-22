@@ -1,13 +1,13 @@
 # VitaWarm
 
-**VitaWarm** is a lightweight, hook-free **`*KERNEL`** taiHEN plugin for the PS Vita. It applies an f.lux-style warm color filter (about **2700 K**) by writing the green and blue gain registers of the hardware **IFTU** display controller's color matrix on both display planes. It uses **no taiHEN hooks**, does no per-frame work (so there is no frame-rate cost while it runs), and does not hook the LCD brightness path.
+**VitaWarm** is a lightweight, hook-free **`*KERNEL`** taiHEN plugin for the PS Vita. It applies an f.lux-style warm color filter to the screen
 
 > [!WARNING]
 > **Hardware and firmware compatibility**
 >
-> VitaWarm has **only been tested on a PS Vita 2000 (Slim, LCD) running firmware 3.65 HENkaku/Ensō (version-spoofed to 3.74)**.
+> VitaWarm has **only been tested on a PS Vita 2000 (Slim, LCD) running firmware 3.65 HENkaku/Ensō**.
 >
-> It has **not** been tested on the PS Vita 1000 (OLED), the PlayStation TV, or any other firmware version. This is a kernel plugin that writes display-controller registers directly. **Use it at your own risk.**
+> I have not encountered any major issue the past few weeks testing it on my personal vita in multiple apps and menus **Use it at your own risk.**
 
 ---
 
